@@ -29,31 +29,27 @@
 }
 
 /* 2. Classic Role Pills */
-[class*="userPopoutOuter_"] [class*="roleList_"] [class*="role_"],
-[class*="userPopoutOuter_"] [class*="roles_"] [class*="role_"],
-[class*="userProfileOuter_"] [class*="roleList_"] [class*="role_"],
-[class*="userProfileOuter_"] [class*="roles_"] [class*="role_"] {
+[class*="role_"] {
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
-  height: 22px;
+  position: relative;
+  overflow: hidden;
+  height: 22px !important;
   margin: 0 4px 4px 0;
   padding: 0 8px 0 4px;
   background: transparent !important;
-  border: 1px solid currentColor;
-  border-color: currentColor;
+  border: none !important;
   border-image: none;
-  border-radius: 11px;
+  border-radius: 11px !important;
   font-size: 12px;
   font-weight: 500;
   line-height: 16px;
 }
 
-[class*="userPopoutOuter_"] [class*="roleList_"] [class*="roleCircle_"],
-[class*="userPopoutOuter_"] [class*="roles_"] [class*="roleCircle_"],
-[class*="userProfileOuter_"] [class*="roleList_"] [class*="roleCircle_"],
-[class*="userProfileOuter_"] [class*="roles_"] [class*="roleCircle_"] {
+[class*="roleCircle_"] {
   box-sizing: border-box;
+  position: static !important;
   flex: 0 0 12px;
   width: 12px;
   height: 12px;
@@ -61,19 +57,63 @@
   border-radius: 50%;
 }
 
-[class*="userPopoutOuter_"] [class*="roleList_"] [class*="roleName_"],
-[class*="userPopoutOuter_"] [class*="roles_"] [class*="roleName_"],
-[class*="userProfileOuter_"] [class*="roleList_"] [class*="roleName_"],
-[class*="userProfileOuter_"] [class*="roles_"] [class*="roleName_"] {
+[class*="roleCircle_"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 11px;
+  background-color: inherit;
+  padding: 1px;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+[class*="role_"] [class*="roleName_"] {
   font-size: 12px;
   font-weight: 500;
   line-height: 16px;
 }
 
-[class*="userPopoutOuter_"] [class*="roleList_"] [class*="addButton_"],
-[class*="userPopoutOuter_"] [class*="roles_"] [class*="addButton_"],
-[class*="userProfileOuter_"] [class*="roleList_"] [class*="addButton_"],
-[class*="userProfileOuter_"] [class*="roles_"] [class*="addButton_"] {
+[class*="role_"] [class*="roleRemoveButton_"] {
+  position: absolute;
+  top: 50%;
+  left: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  transform: translateY(-50%);
+}
+
+[class*="role_"] [class*="roleRemoveIcon_"] {
+  position: relative;
+  z-index: 2;
+  width: 12px;
+  height: 12px;
+  opacity: 0;
+}
+
+[class*="role_"] [class*="roleRemoveButton_"] {
+  z-index: 1;
+  background: transparent;
+  border: 0;
+  pointer-events: none;
+}
+
+[class*="role_"]:hover [class*="roleRemoveButton_"],
+[class*="role_"]:hover [class*="roleRemoveIcon_"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+[class*="roleList_"] [class*="addButton_"],
+[class*="roles_"] [class*="addButton_"] {
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
@@ -87,6 +127,20 @@
   border-image: none;
   border-radius: 11px;
   box-shadow: none;
+}
+
+[class*="roleList_"] button:not([class*="role_"]):not([class*="roleRemoveButton_"]),
+[class*="roles_"] button:not([class*="role_"]):not([class*="roleRemoveButton_"]),
+[class*="roleList_"] [role="button"]:not([class*="role_"]):not([class*="roleRemoveButton_"]),
+[class*="roles_"] [role="button"]:not([class*="role_"]):not([class*="roleRemoveButton_"]) {
+  box-sizing: border-box;
+  flex: 0 0 22px;
+  width: 22px;
+  min-width: 22px;
+  height: 22px;
+  min-height: 22px;
+  padding: 0;
+  border-radius: 11px;
 }
 
 [class*="userPopoutOuter_"] [class*="roleList_"],
