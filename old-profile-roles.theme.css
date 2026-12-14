@@ -1,0 +1,234 @@
+/**
+ * @name Old Profile & Roles
+ * @description Restores a classic Discord look for profile popouts, profiles, and role pills.
+ * @author OpenAI
+ * @version 1.0.0
+ */
+
+/* 1. Variables & Resets */
+[class*="userPopoutOuter_"],
+[class*="userProfileOuter_"] {
+  --background-floating: var(--background-secondary);
+  --profile-body-background: var(--background-floating, var(--background-secondary));
+  color: var(--text-normal);
+}
+
+[class*="userPopoutOuter_"],
+[class*="userProfileOuter_"] [class*="userProfileInner_"] {
+  background-color: var(--profile-body-background);
+  background-image: none;
+  border: 0;
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+[class*="userPopoutOuter_"] [class*="section_"],
+[class*="userProfileOuter_"] [class*="section_"] {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* 2. Classic Role Pills */
+[class*="userPopoutOuter_"] [class*="roleList_"] [class*="role_"],
+[class*="userPopoutOuter_"] [class*="roles_"] [class*="role_"],
+[class*="userProfileOuter_"] [class*="roleList_"] [class*="role_"],
+[class*="userProfileOuter_"] [class*="roles_"] [class*="role_"] {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  margin: 0 4px 4px 0;
+  padding: 0 8px 0 4px;
+  background: transparent !important;
+  border: 1px solid currentColor;
+  border-color: currentColor;
+  border-image: none;
+  border-radius: 11px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+[class*="userPopoutOuter_"] [class*="roleList_"] [class*="roleCircle_"],
+[class*="userPopoutOuter_"] [class*="roles_"] [class*="roleCircle_"],
+[class*="userProfileOuter_"] [class*="roleList_"] [class*="roleCircle_"],
+[class*="userProfileOuter_"] [class*="roles_"] [class*="roleCircle_"] {
+  box-sizing: border-box;
+  flex: 0 0 12px;
+  width: 12px;
+  height: 12px;
+  margin-right: 4px;
+  border-radius: 50%;
+}
+
+[class*="userPopoutOuter_"] [class*="roleList_"] [class*="roleName_"],
+[class*="userPopoutOuter_"] [class*="roles_"] [class*="roleName_"],
+[class*="userProfileOuter_"] [class*="roleList_"] [class*="roleName_"],
+[class*="userProfileOuter_"] [class*="roles_"] [class*="roleName_"] {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+[class*="userPopoutOuter_"] [class*="roleList_"] [class*="addButton_"],
+[class*="userPopoutOuter_"] [class*="roles_"] [class*="addButton_"],
+[class*="userProfileOuter_"] [class*="roleList_"] [class*="addButton_"],
+[class*="userProfileOuter_"] [class*="roles_"] [class*="addButton_"] {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  background: transparent !important;
+  border: 1px solid currentColor;
+  border-color: currentColor;
+  border-image: none;
+  border-radius: 11px;
+  box-shadow: none;
+}
+
+[class*="userPopoutOuter_"] [class*="roleList_"],
+[class*="userPopoutOuter_"] [class*="roles_"],
+[class*="userProfileOuter_"] [class*="roleList_"],
+[class*="userProfileOuter_"] [class*="roles_"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+/* 3. Classic Profile Popout */
+[class*="userPopoutOuter_"] [class*="banner_"],
+[class*="userPopoutOuter_"] [class*="bannerSVGWrapper_"] {
+  height: 60px;
+  min-height: 60px;
+  background-image: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+[class*="userPopoutOuter_"] [class*="avatarPosition_"] {
+  top: 20px;
+  left: 16px;
+}
+
+[class*="userPopoutOuter_"] [class*="avatar_"] {
+  width: 80px;
+  height: 80px;
+  border: 6px solid var(--profile-body-background);
+  border-radius: 50%;
+  box-sizing: content-box;
+}
+
+[class*="userPopoutOuter_"] [class*="avatar_"] img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+}
+
+[class*="userPopoutOuter_"] [class*="userInfo_"],
+[class*="userPopoutOuter_"] [class*="userTag_"] {
+  color: var(--header-primary);
+}
+
+[class*="userPopoutOuter_"] [class*="userInfo_"] {
+  padding-top: 40px;
+}
+
+[class*="userPopoutOuter_"] [class*="userProfileInner_"],
+[class*="userPopoutOuter_"] [class*="userProfileModalInner_"] {
+  background-color: var(--profile-body-background);
+  background-image: none;
+}
+
+[class*="userPopoutOuter_"] [class*="sectionTitle_"],
+[class*="userProfileOuter_"] [class*="sectionTitle_"] {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+[class*="userPopoutOuter_"] [class*="note_"] textarea,
+[class*="userPopoutOuter_"] textarea[class*="note_"] {
+  padding: 4px;
+  color: var(--text-normal);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+[class*="userPopoutOuter_"] [class*="note_"] textarea:focus,
+[class*="userPopoutOuter_"] textarea[class*="note_"]:focus {
+  border-color: var(--background-modifier-accent);
+  outline: none;
+}
+
+[class*="userPopoutOuter_"] [class*="messageInput_"],
+[class*="userPopoutOuter_"] [class*="channelTextArea_"] {
+  background-color: var(--background-secondary);
+  border: 1px solid var(--background-modifier-accent);
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+/* 4. Full Profile Modal */
+[class*="userProfileOuter_"] [class*="banner_"],
+[class*="userProfileOuter_"] [class*="bannerSVGWrapper_"] {
+  background-image: none;
+  box-shadow: none;
+}
+
+[class*="userProfileOuter_"] [class*="avatarPosition_"] {
+  border: 6px solid var(--profile-body-background);
+  border-radius: 50%;
+  box-sizing: content-box;
+}
+
+[class*="userProfileOuter_"] [class*="avatar_"],
+[class*="userProfileOuter_"] [class*="avatar_"] img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+}
+
+[class*="userProfileOuter_"] [class*="userTag_"],
+[class*="userProfileOuter_"] [class*="userInfo_"] {
+  color: var(--header-primary);
+}
+
+[class*="userPopoutOuter_"] [class*="section_"],
+[class*="userProfileOuter_"] [class*="section_"] {
+  border-top: 1px solid var(--background-modifier-accent);
+}
+
+/* 5. Modern Bloat Removal */
+[class*="userPopoutOuter_"] [class*="profileEffects_"],
+[class*="userProfileOuter_"] [class*="profileEffects_"],
+[class*="userPopoutOuter_"] [class*="avatarDecoration_"],
+[class*="userProfileOuter_"] [class*="avatarDecoration_"] {
+  display: none;
+}
+
+[class*="userPopoutOuter_"] [class*="profileTheme_"],
+[class*="userPopoutOuter_"] [class*="profileBannerPremium_"],
+[class*="userPopoutOuter_"] [class*="profileThemed_"],
+[class*="userProfileOuter_"] [class*="profileTheme_"],
+[class*="userProfileOuter_"] [class*="profileBannerPremium_"],
+[class*="userProfileOuter_"] [class*="profileThemed_"] {
+  background-color: var(--profile-body-background);
+  background-image: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+[class*="userPopoutOuter_"] [class*="inner_"],
+[class*="userProfileOuter_"] [class*="inner_"] {
+  border-radius: 0;
+  box-shadow: none;
+}
